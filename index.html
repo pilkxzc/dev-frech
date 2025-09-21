@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Frech - Платформа для продажу софту</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/glassmorphism.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass-card">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>Dev Frech</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Головна</a>
+                <a href="pages/marketplace.html" class="nav-link">Маркетплейс</a>
+                <a href="#" class="nav-link">Категорії</a>
+                <a href="#" class="nav-link">Про нас</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Увійти</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Реєстрація</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <div class="hero-text glass-card">
+                <h1>Dev Frech</h1>
+                <p>Платформа для розробників, де ви можете продавати свій софт та знаходити унікальні рішення</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="window.location.href='pages/marketplace.html'">
+                        Переглянути проекти
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="openModal('registerModal')">
+                        Почати продавати
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card glass-card">
+                    <h3>1,247</h3>
+                    <p>Проектів</p>
+                </div>
+                <div class="stat-card glass-card">
+                    <h3>856</h3>
+                    <p>Розробників</p>
+                </div>
+                <div class="stat-card glass-card">
+                    <h3>12,543</h3>
+                    <p>Завантажень</p>
+                </div>
+                <div class="stat-card glass-card">
+                    <h3>4.8</h3>
+                    <p>Середній рейтинг</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Projects -->
+    <section class="popular-projects">
+        <div class="container">
+            <h2>Популярні проекти</h2>
+            <div class="projects-grid">
+                <div class="project-card glass-card">
+                    <div class="project-header">
+                        <h3>WebCrawler Pro</h3>
+                        <span class="project-price">$49.99</span>
+                    </div>
+                    <p class="project-description">Потужний веб-краулер для збору даних з сайтів</p>
+                    <div class="project-meta">
+                        <span class="project-language">Python</span>
+                        <span class="project-downloads">1,234 завантажень</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary">Купити</button>
+                        <button class="btn btn-secondary">Демо</button>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card">
+                    <div class="project-header">
+                        <h3>Mobile UI Kit</h3>
+                        <span class="project-price">$29.99</span>
+                    </div>
+                    <p class="project-description">Набір UI компонентів для мобільних додатків</p>
+                    <div class="project-meta">
+                        <span class="project-language">React Native</span>
+                        <span class="project-downloads">892 завантажень</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary">Купити</button>
+                        <button class="btn btn-secondary">Демо</button>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card">
+                    <div class="project-header">
+                        <h3>Database Optimizer</h3>
+                        <span class="project-price">$79.99</span>
+                    </div>
+                    <p class="project-description">Інструмент для оптимізації продуктивності баз даних</p>
+                    <div class="project-meta">
+                        <span class="project-language">SQL</span>
+                        <span class="project-downloads">456 завантажень</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-primary">Купити</button>
+                        <button class="btn btn-secondary">Демо</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2>Категорії</h2>
+            <div class="categories-grid">
+                <div class="category-card glass-card">
+                    <h3>Веб-розробка</h3>
+                    <p>324 проекти</p>
+                </div>
+                <div class="category-card glass-card">
+                    <h3>Мобільні додатки</h3>
+                    <p>198 проектів</p>
+                </div>
+                <div class="category-card glass-card">
+                    <h3>Десктопні програми</h3>
+                    <p>156 проектів</p>
+                </div>
+                <div class="category-card glass-card">
+                    <h3>Скрипти та утиліти</h3>
+                    <p>289 проектів</p>
+                </div>
+                <div class="category-card glass-card">
+                    <h3>Бібліотеки</h3>
+                    <p>167 проектів</p>
+                </div>
+                <div class="category-card glass-card">
+                    <h3>Ігри</h3>
+                    <p>113 проектів</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer glass-card">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dev Frech</h3>
+                    <p>Платформа для продажу та покупки якісного софту</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Для розробників</h4>
+                    <ul>
+                        <li><a href="#">Завантажити проект</a></li>
+                        <li><a href="#">Аналітика</a></li>
+                        <li><a href="#">Документація API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Для покупців</h4>
+                    <ul>
+                        <li><a href="#">Як купити</a></li>
+                        <li><a href="#">Підтримка</a></li>
+                        <li><a href="#">Повернення коштів</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакти</h4>
+                    <ul>
+                        <li><a href="#">support@devfrech.com</a></li>
+                        <li><a href="#">Telegram</a></li>
+                        <li><a href="#">Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dev Frech. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Увійти</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Увійти</button>
+            </form>
+            <p class="auth-switch">Немає акаунту? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Зареєструватися</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Реєстрація</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Ім'я</label>
+                    <input type="text" id="registerName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="userType">Тип користувача</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Оберіть тип</option>
+                        <option value="buyer">Покупець</option>
+                        <option value="seller">Продавець</option>
+                        <option value="both">Покупець та продавець</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Зареєструватися</button>
+            </form>
+            <p class="auth-switch">Вже є акаунт? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Увійти</a></p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
