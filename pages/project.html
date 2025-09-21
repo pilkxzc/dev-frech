@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проект - Dev Frech</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/glassmorphism.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass-card">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><a href="../index.html">Dev Frech</a></h1>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Головна</a>
+                <a href="marketplace.html" class="nav-link">Маркетплейс</a>
+                <a href="#" class="nav-link">Категорії</a>
+                <a href="#" class="nav-link">Про нас</a>
+            </div>
+            <div class="nav-auth" id="navAuth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Header -->
+    <section class="project-header">
+        <div class="container">
+            <div class="project-breadcrumb">
+                <a href="marketplace.html">Маркетплейс</a>
+                <span>›</span>
+                <a href="#" id="categoryLink">Категорія</a>
+                <span>›</span>
+                <span id="projectName">Назва проекту</span>
+            </div>
+            
+            <div class="project-hero glass-card">
+                <div class="project-gallery">
+                    <div class="main-image" id="mainImage">
+                        <div class="image-placeholder">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21,15 16,10 5,21"></polyline>
+                            </svg>
+                            <p>Прев'ю проекту</p>
+                        </div>
+                    </div>
+                    <div class="image-thumbnails" id="imageThumbnails">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="project-info">
+                    <div class="project-title-section">
+                        <h1 id="projectTitle">Назва проекту</h1>
+                        <div class="project-meta">
+                            <span class="project-author">від <a href="#" id="authorLink">Автор</a></span>
+                            <span class="project-category" id="projectCategory">Категорія</span>
+                            <span class="project-language" id="projectLanguage">Мова</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-description" id="projectDescription">
+                        <p>Опис проекту буде тут...</p>
+                    </div>
+                    
+                    <div class="project-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="downloadsCount">0</span>
+                            <span class="stat-label">Завантажень</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="ratingValue">0.0</span>
+                            <span class="stat-label">Рейтинг</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="reviewsCount">0</span>
+                            <span class="stat-label">Відгуків</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="versionNumber">1.0.0</span>
+                            <span class="stat-label">Версія</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-actions">
+                        <div class="price-section">
+                            <span class="project-price" id="projectPrice">$0.00</span>
+                            <span class="price-label">Безкоштовно</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-large" id="buyButton" onclick="buyProject()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="21" r="1"></circle>
+                                    <circle cx="20" cy="21" r="1"></circle>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                </svg>
+                                Купити
+                            </button>
+                            <button class="btn btn-secondary btn-large" id="demoButton" onclick="tryDemo()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                                Демо
+                            </button>
+                            <button class="btn btn-secondary" onclick="toggleFavorite()" id="favoriteButton">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                                Улюблене
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Content -->
+    <section class="project-content">
+        <div class="container">
+            <div class="project-layout">
+                <!-- Main Content -->
+                <main class="project-main">
+                    <!-- Project Tabs -->
+                    <div class="project-tabs glass-card">
+                        <nav class="tab-nav">
+                            <button class="tab-btn active" data-tab="overview">Огляд</button>
+                            <button class="tab-btn" data-tab="features">Функції</button>
+                            <button class="tab-btn" data-tab="installation">Встановлення</button>
+                            <button class="tab-btn" data-tab="documentation">Документація</button>
+                            <button class="tab-btn" data-tab="changelog">Зміни</button>
+                        </nav>
+                    </div>
+
+                    <!-- Tab Contents -->
+                    <div class="tab-content active" id="overview">
+                        <div class="overview-content glass-card">
+                            <h2>Огляд проекту</h2>
+                            <div class="overview-text" id="overviewText">
+                                <p>Детальний опис проекту буде тут...</p>
+                            </div>
+                            
+                            <div class="project-screenshots">
+                                <h3>Скріншоти</h3>
+                                <div class="screenshots-grid" id="screenshotsGrid">
+                                    <!-- Screenshots will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="features">
+                        <div class="features-content glass-card">
+                            <h2>Функції та можливості</h2>
+                            <div class="features-list" id="featuresList">
+                                <!-- Features will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="installation">
+                        <div class="installation-content glass-card">
+                            <h2>Встановлення</h2>
+                            <div class="installation-steps" id="installationSteps">
+                                <!-- Installation steps will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="documentation">
+                        <div class="documentation-content glass-card">
+                            <h2>Документація</h2>
+                            <div class="documentation-links" id="documentationLinks">
+                                <!-- Documentation links will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="changelog">
+                        <div class="changelog-content glass-card">
+                            <h2>Історія змін</h2>
+                            <div class="changelog-list" id="changelogList">
+                                <!-- Changelog will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Section -->
+                    <div class="reviews-section glass-card">
+                        <div class="reviews-header">
+                            <h2>Відгуки та рейтинги</h2>
+                            <div class="reviews-summary">
+                                <div class="rating-overview">
+                                    <span class="rating-number" id="averageRating">0.0</span>
+                                    <div class="rating-stars" id="ratingStars">★★★★★</div>
+                                    <span class="rating-count" id="totalReviews">0 відгуків</span>
+                                </div>
+                                <div class="rating-breakdown" id="ratingBreakdown">
+                                    <!-- Rating breakdown will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-list" id="reviewsList">
+                            <!-- Reviews will be loaded here -->
+                        </div>
+                        
+                        <div class="reviews-pagination">
+                            <button class="btn btn-secondary" onclick="loadMoreReviews()">Завантажити більше</button>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Sidebar -->
+                <aside class="project-sidebar">
+                    <!-- Project Info Card -->
+                    <div class="info-card glass-card">
+                        <h3>Інформація про проект</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="info-label">Розмір:</span>
+                                <span class="info-value" id="projectSize">0 MB</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Ліцензія:</span>
+                                <span class="info-value" id="projectLicense">MIT</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Останнє оновлення:</span>
+                                <span class="info-value" id="lastUpdate">Сьогодні</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Сумісність:</span>
+                                <span class="info-value" id="compatibility">Всі платформи</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Author Card -->
+                    <div class="author-card glass-card">
+                        <h3>Про автора</h3>
+                        <div class="author-info">
+                            <div class="author-avatar" id="authorAvatar">
+                                <span id="authorInitials">A</span>
+                            </div>
+                            <div class="author-details">
+                                <h4 id="authorName">Автор</h4>
+                                <p id="authorBio">Опис автора</p>
+                                <div class="author-stats">
+                                    <div class="author-stat">
+                                        <span class="stat-number" id="authorProjects">0</span>
+                                        <span class="stat-label">Проектів</span>
+                                    </div>
+                                    <div class="author-stat">
+                                        <span class="stat-number" id="authorRating">0.0</span>
+                                        <span class="stat-label">Рейтинг</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary btn-full" onclick="viewAuthorProfile()">Переглянути профіль</button>
+                    </div>
+
+                    <!-- Related Projects -->
+                    <div class="related-projects glass-card">
+                        <h3>Схожі проекти</h3>
+                        <div class="related-list" id="relatedProjects">
+                            <!-- Related projects will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Git Integration -->
+                    <div class="git-integration glass-card" id="gitIntegrationCard" style="display: none;">
+                        <h3>Git інтеграція</h3>
+                        <div class="git-provider-info" id="gitProviderInfo" style="display: none;">
+                            <div class="git-provider-icon" id="gitProviderIcon"></div>
+                            <span class="git-provider-name" id="gitProviderName"></span>
+                        </div>
+                        <div class="git-repo-info" id="gitRepoInfo">
+                            <div class="repo-item">
+                                <span class="repo-label">Репозиторій:</span>
+                                <span class="repo-value" id="repoUrl">Не налаштовано</span>
+                            </div>
+                            <div class="repo-item">
+                                <span class="repo-label">Гілка:</span>
+                                <span class="repo-value" id="repoBranch">main</span>
+                            </div>
+                            <div class="repo-item">
+                                <span class="repo-label">Остання синхронізація:</span>
+                                <span class="repo-value" id="lastSync">Ніколи</span>
+                            </div>
+                        </div>
+                        <div class="git-actions">
+                            <button class="btn btn-primary" onclick="syncRepository()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 4v6h-6"></path>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                </svg>
+                                Синхронізувати
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewRepository()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15,3 21,3 21,9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                Переглянути
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Project -->
+                    <div class="report-card glass-card">
+                        <h3>Повідомити про проблему</h3>
+                        <p>Якщо ви знайшли проблему з цим проектом, повідомте нам</p>
+                        <button class="btn btn-secondary btn-full" onclick="reportProject()">Повідомити</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Buy Project Modal -->
+    <div id="buyModal" class="modal">
+        <div class="modal-content glass-modal">
+            <span class="close" onclick="closeModal('buyModal')">&times;</span>
+            <h2>Покупка проекту</h2>
+            <div class="purchase-summary">
+                <div class="purchase-item">
+                    <h3 id="purchaseProjectName">Назва проекту</h3>
+                    <p id="purchaseProjectDescription">Опис проекту</p>
+                    <div class="purchase-price">
+                        <span class="price-label">Ціна:</span>
+                        <span class="price-value" id="purchasePrice">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="purchase-actions">
+                <button class="btn btn-secondary" onclick="closeModal('buyModal')">Скасувати</button>
+                <button class="btn btn-primary" onclick="confirmPurchase()">Підтвердити покупку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content glass-modal">
+            <span class="close" onclick="closeModal('demoModal')">&times;</span>
+            <h2>Демо-версія</h2>
+            <div class="demo-content">
+                <p>Демо-версія проекту буде доступна тут</p>
+                <div class="demo-iframe" id="demoIframe">
+                    <div class="demo-placeholder">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <p>Демо-версія завантажується...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content glass-modal">
+            <span class="close" onclick="closeModal('reviewModal')">&times;</span>
+            <h2>Залишити відгук</h2>
+            <form class="review-form" id="reviewForm">
+                <div class="form-group">
+                    <label>Оцінка</label>
+                    <div class="rating-input" id="ratingInput">
+                        <input type="radio" name="rating" value="5" id="star5">
+                        <label for="star5">★</label>
+                        <input type="radio" name="rating" value="4" id="star4">
+                        <label for="star4">★</label>
+                        <input type="radio" name="rating" value="3" id="star3">
+                        <label for="star3">★</label>
+                        <input type="radio" name="rating" value="2" id="star2">
+                        <label for="star2">★</label>
+                        <input type="radio" name="rating" value="1" id="star1">
+                        <label for="star1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reviewTitle">Заголовок відгуку</label>
+                    <input type="text" id="reviewTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="reviewComment">Коментар</label>
+                    <textarea id="reviewComment" name="comment" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('reviewModal')">Скасувати</button>
+                    <button type="submit" class="btn btn-primary">Опублікувати відгук</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content glass-modal">
+            <span class="close" onclick="closeModal('reportModal')">&times;</span>
+            <h2>Повідомити про проблему</h2>
+            <form class="report-form" id="reportForm">
+                <div class="form-group">
+                    <label>Тип проблеми</label>
+                    <select id="reportType" name="type" required>
+                        <option value="">Оберіть тип проблеми</option>
+                        <option value="malware">Шкідливий код</option>
+                        <option value="copyright">Порушення авторських прав</option>
+                        <option value="inappropriate">Неприйнятний контент</option>
+                        <option value="spam">Спам</option>
+                        <option value="other">Інше</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reportDescription">Опис проблеми</label>
+                    <textarea id="reportDescription" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('reportModal')">Скасувати</button>
+                    <button type="submit" class="btn btn-primary">Відправити звіт</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/project.js"></script>
+    <script src="../js/git-integration.js"></script>
+</body>
+</html>
