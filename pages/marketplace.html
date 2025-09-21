@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маркетплейс - Dev Frech</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/glassmorphism.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/marketplace.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass-card">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><a href="../index.html">Dev Frech</a></h1>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Головна</a>
+                <a href="marketplace.html" class="nav-link active">Маркетплейс</a>
+                <a href="#" class="nav-link">Категорії</a>
+                <a href="#" class="nav-link">Про нас</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Увійти</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Реєстрація</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marketplace Header -->
+    <section class="marketplace-header">
+        <div class="container">
+            <div class="header-content glass-card">
+                <h1>Маркетплейс проектів</h1>
+                <p>Знайдіть ідеальне рішення для ваших потреб або продайте свій софт</p>
+                
+                <!-- Search Bar -->
+                <div class="search-section">
+                    <div class="search-bar glass-card">
+                        <input type="text" id="searchInput" placeholder="Пошук проектів..." class="search-input">
+                        <button class="search-button btn btn-primary" onclick="performSearch()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters and Content -->
+    <section class="marketplace-content">
+        <div class="container">
+            <div class="marketplace-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar glass-card">
+                    <h3>Фільтри</h3>
+                    
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <h4>Категорії</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="all" checked>
+                                <span class="checkmark"></span>
+                                Всі категорії
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="web">
+                                <span class="checkmark"></span>
+                                Веб-розробка
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="mobile">
+                                <span class="checkmark"></span>
+                                Мобільні додатки
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="desktop">
+                                <span class="checkmark"></span>
+                                Десктопні програми
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="scripts">
+                                <span class="checkmark"></span>
+                                Скрипти та утиліти
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="libraries">
+                                <span class="checkmark"></span>
+                                Бібліотеки
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="category" value="games">
+                                <span class="checkmark"></span>
+                                Ігри
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <h4>Ціна</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="all" checked>
+                                <span class="radiomark"></span>
+                                Всі ціни
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="free">
+                                <span class="radiomark"></span>
+                                Безкоштовні
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="0-25">
+                                <span class="radiomark"></span>
+                                $0 - $25
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="25-50">
+                                <span class="radiomark"></span>
+                                $25 - $50
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="50-100">
+                                <span class="radiomark"></span>
+                                $50 - $100
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="100+">
+                                <span class="radiomark"></span>
+                                $100+
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Language Filter -->
+                    <div class="filter-group">
+                        <h4>Мова програмування</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="checkbox" name="language" value="javascript">
+                                <span class="checkmark"></span>
+                                JavaScript
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="language" value="python">
+                                <span class="checkmark"></span>
+                                Python
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="language" value="java">
+                                <span class="checkmark"></span>
+                                Java
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="language" value="csharp">
+                                <span class="checkmark"></span>
+                                C#
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="language" value="php">
+                                <span class="checkmark"></span>
+                                PHP
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div class="filter-group">
+                        <h4>Рейтинг</h4>
+                        <div class="filter-options">
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="all" checked>
+                                <span class="radiomark"></span>
+                                Всі рейтинги
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="4+">
+                                <span class="radiomark"></span>
+                                4+ зірок
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="4.5+">
+                                <span class="radiomark"></span>
+                                4.5+ зірок
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary btn-full" onclick="resetFilters()">
+                        Очистити фільтри
+                    </button>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="projects-main">
+                    <!-- Sorting and View Options -->
+                    <div class="content-header glass-card">
+                        <div class="results-info">
+                            <span id="resultsCount">Знайдено 156 проектів</span>
+                        </div>
+                        
+                        <div class="sort-options">
+                            <select id="sortSelect" class="sort-select">
+                                <option value="popular">Популярні</option>
+                                <option value="newest">Найновіші</option>
+                                <option value="price-low">Ціна: зростання</option>
+                                <option value="price-high">Ціна: спадання</option>
+                                <option value="rating">За рейтингом</option>
+                                <option value="downloads">За завантаженнями</option>
+                            </select>
+                            
+                            <div class="view-toggle">
+                                <button class="view-btn active" onclick="setGridView('grid')" data-view="grid">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                </button>
+                                <button class="view-btn" onclick="setGridView('list')" data-view="list">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <rect x="3" y="6" width="18" height="2"></rect>
+                                        <rect x="3" y="10" width="18" height="2"></rect>
+                                        <rect x="3" y="14" width="18" height="2"></rect>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Grid -->
+                    <div class="projects-container" id="projectsContainer">
+                        <!-- Projects will be loaded here by JavaScript -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination glass-card">
+                        <button class="pagination-btn" onclick="changePage('prev')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15,18 9,12 15,6"></polyline>
+                            </svg>
+                        </button>
+                        
+                        <div class="pagination-numbers">
+                            <button class="pagination-number active">1</button>
+                            <button class="pagination-number">2</button>
+                            <button class="pagination-number">3</button>
+                            <span class="pagination-dots">...</span>
+                            <button class="pagination-number">10</button>
+                        </div>
+                        
+                        <button class="pagination-btn" onclick="changePage('next')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,18 15,12 9,6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Upload Section (for logged in sellers) -->
+    <section class="upload-section" id="uploadSection" style="display: none;">
+        <div class="container">
+            <div class="upload-card glass-card">
+                <h2>Завантажити новий проект</h2>
+                <button class="btn btn-primary btn-large" onclick="openModal('uploadModal')">
+                    Додати проект
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer glass-card">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Dev Frech</h3>
+                    <p>Платформа для продажу та покупки якісного софту</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Маркетплейс</h4>
+                    <ul>
+                        <li><a href="#">Всі проекти</a></li>
+                        <li><a href="#">Топ продажів</a></li>
+                        <li><a href="#">Нові надходження</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Підтримка</h4>
+                    <ul>
+                        <li><a href="#">Центр допомоги</a></li>
+                        <li><a href="#">Контакти</a></li>
+                        <li><a href="#">Повідомити про проблему</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Dev Frech. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Увійти</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Увійти</button>
+            </form>
+            <p class="auth-switch">Немає акаунту? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Зареєструватися</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Реєстрація</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Ім'я</label>
+                    <input type="text" id="registerName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Пароль</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="userType">Тип користувача</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Оберіть тип</option>
+                        <option value="buyer">Покупець</option>
+                        <option value="seller">Продавець</option>
+                        <option value="both">Покупець та продавець</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Зареєструватися</button>
+            </form>
+            <p class="auth-switch">Вже є акаунт? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Увійти</a></p>
+        </div>
+    </div>
+
+    <!-- Project Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content glass-modal" style="max-width: 800px;">
+            <span class="close" onclick="closeModal('uploadModal')">&times;</span>
+            <h2>Завантажити новий проект</h2>
+            <form class="upload-form" id="uploadForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectName">Назва проекту</label>
+                        <input type="text" id="projectName" name="projectName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectPrice">Ціна ($)</label>
+                        <input type="number" id="projectPrice" name="projectPrice" min="0" step="0.01">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectDescription">Опис проекту</label>
+                    <textarea id="projectDescription" name="projectDescription" rows="4" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectCategory">Категорія</label>
+                        <select id="projectCategory" name="projectCategory" required>
+                            <option value="">Оберіть категорію</option>
+                            <option value="web">Веб-розробка</option>
+                            <option value="mobile">Мобільні додатки</option>
+                            <option value="desktop">Десктопні програми</option>
+                            <option value="scripts">Скрипти та утиліти</option>
+                            <option value="libraries">Бібліотеки</option>
+                            <option value="games">Ігри</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectLanguage">Мова програмування</label>
+                        <input type="text" id="projectLanguage" name="projectLanguage" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Завантаження файлів</label>
+                    <div class="upload-options">
+                        <div class="upload-option">
+                            <input type="radio" name="uploadType" value="files" id="uploadFiles" checked>
+                            <label for="uploadFiles">Завантажити файли</label>
+                        </div>
+                        <div class="upload-option">
+                            <input type="radio" name="uploadType" value="git" id="uploadGit">
+                            <label for="uploadGit">Клонувати з Git</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="upload-area" id="fileUploadArea">
+                    <div class="upload-dropzone glass-card" id="dropzone">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17,8 12,3 7,8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <p>Перетягніть файли сюди або клікніть для вибору</p>
+                        <p class="upload-limit">Максимум: 500 МБ для релізу, 20 МБ для коду</p>
+                        <input type="file" id="fileInput" multiple style="display: none;">
+                    </div>
+                </div>
+                
+                <div class="git-area" id="gitUploadArea" style="display: none;">
+                    <div class="form-group">
+                        <label for="gitUrl">URL Git репозиторію</label>
+                        <input type="url" id="gitUrl" name="gitUrl" placeholder="https://github.com/username/repo.git">
+                    </div>
+                    <div class="form-group">
+                        <label for="gitBranch">Гілка (опціонально)</label>
+                        <input type="text" id="gitBranch" name="gitBranch" placeholder="main">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="hasDemo" id="hasDemo">
+                        Надати демо-версію
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('uploadModal')">Скасувати</button>
+                    <button type="submit" class="btn btn-primary">Завантажити проект</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/marketplace.js"></script>
+</body>
+</html>
