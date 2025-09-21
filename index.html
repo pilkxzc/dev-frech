@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dev Frech - Платформа для продажу софту</title>
+    <title>Dev Frech - Software Marketplace Platform</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/glassmorphism.css">
     <link rel="stylesheet" href="css/components.css">
@@ -16,14 +16,14 @@
                 <h1>Dev Frech</h1>
             </div>
             <div class="nav-menu">
-                <a href="index.html" class="nav-link active">Головна</a>
-                <a href="pages/marketplace.html" class="nav-link">Маркетплейс</a>
-                <a href="#" class="nav-link">Категорії</a>
-                <a href="#" class="nav-link">Про нас</a>
+                <a href="index.html" class="nav-link active" data-translate="nav.home">Home</a>
+                <a href="pages/marketplace.html" class="nav-link" data-translate="nav.marketplace">Marketplace</a>
+                <a href="#" class="nav-link" data-translate="nav.categories">Categories</a>
+                <a href="#" class="nav-link" data-translate="nav.about">About</a>
             </div>
             <div class="nav-auth">
-                <button class="btn btn-secondary" onclick="openModal('loginModal')">Увійти</button>
-                <button class="btn btn-primary" onclick="openModal('registerModal')">Реєстрація</button>
+                <button class="btn btn-secondary" onclick="openModal('loginModal')" data-translate="nav.login">Login</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')" data-translate="nav.register">Register</button>
             </div>
         </div>
     </nav>
@@ -34,13 +34,13 @@
         <div class="hero-content">
             <div class="hero-text glass-card">
                 <h1>Dev Frech</h1>
-                <p>Платформа для розробників, де ви можете продавати свій софт та знаходити унікальні рішення</p>
+                <p data-translate="hero.subtitle">The ultimate platform for software developers and buyers</p>
                 <div class="hero-buttons">
-                    <button class="btn btn-primary btn-large" onclick="window.location.href='pages/marketplace.html'">
-                        Переглянути проекти
+                    <button class="btn btn-primary btn-large" onclick="window.location.href='pages/marketplace.html'" data-translate="hero.cta.secondary">
+                        Browse Projects
                     </button>
-                    <button class="btn btn-secondary btn-large" onclick="openModal('registerModal')">
-                        Почати продавати
+                    <button class="btn btn-secondary btn-large" onclick="openModal('registerModal')" data-translate="hero.cta.primary">
+                        Start Selling
                     </button>
                 </div>
             </div>
@@ -53,19 +53,19 @@
             <div class="stats-grid">
                 <div class="stat-card glass-card">
                     <h3>1,247</h3>
-                    <p>Проектів</p>
+                    <p data-translate="hero.stats.projects">Projects</p>
                 </div>
                 <div class="stat-card glass-card">
                     <h3>856</h3>
-                    <p>Розробників</p>
+                    <p data-translate="hero.stats.developers">Developers</p>
                 </div>
                 <div class="stat-card glass-card">
                     <h3>12,543</h3>
-                    <p>Завантажень</p>
+                    <p data-translate="hero.stats.downloads">Downloads</p>
                 </div>
                 <div class="stat-card glass-card">
                     <h3>4.8</h3>
-                    <p>Середній рейтинг</p>
+                    <p data-translate="hero.stats.rating">Average Rating</p>
                 </div>
             </div>
         </div>
@@ -74,7 +74,7 @@
     <!-- Popular Projects -->
     <section class="popular-projects">
         <div class="container">
-            <h2>Популярні проекти</h2>
+            <h2 data-translate="popular.title">Popular Projects</h2>
             <div class="projects-grid">
                 <div class="project-card glass-card">
                     <div class="project-header">
@@ -203,19 +203,19 @@
     <div id="loginModal" class="modal">
         <div class="modal-content glass-card">
             <span class="close" onclick="closeModal('loginModal')">&times;</span>
-            <h2>Увійти</h2>
+            <h2 data-translate="nav.login">Login</h2>
             <form class="auth-form">
                 <div class="form-group">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail" name="email" required>
+                    <label for="loginEmail" data-translate="form.email">Email</label>
+                    <input type="email" id="loginEmail" name="email" required data-translate="form.email" placeholder="Email">
                 </div>
                 <div class="form-group">
-                    <label for="loginPassword">Пароль</label>
-                    <input type="password" id="loginPassword" name="password" required>
+                    <label for="loginPassword" data-translate="form.password">Password</label>
+                    <input type="password" id="loginPassword" name="password" required data-translate="form.password" placeholder="Password">
                 </div>
-                <button type="submit" class="btn btn-primary btn-full">Увійти</button>
+                <button type="submit" class="btn btn-primary btn-full" data-translate="nav.login">Login</button>
             </form>
-            <p class="auth-switch">Немає акаунту? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Зареєструватися</a></p>
+            <p class="auth-switch" data-translate="auth.noAccount">Don't have an account? <a href="#" onclick="switchModal('loginModal', 'registerModal')" data-translate="nav.register">Register</a></p>
         </div>
     </div>
 
@@ -223,35 +223,37 @@
     <div id="registerModal" class="modal">
         <div class="modal-content glass-card">
             <span class="close" onclick="closeModal('registerModal')">&times;</span>
-            <h2>Реєстрація</h2>
+            <h2 data-translate="nav.register">Register</h2>
             <form class="auth-form">
                 <div class="form-group">
-                    <label for="registerName">Ім'я</label>
-                    <input type="text" id="registerName" name="name" required>
+                    <label for="registerName" data-translate="form.name">Name</label>
+                    <input type="text" id="registerName" name="name" required data-translate="form.name" placeholder="Name">
                 </div>
                 <div class="form-group">
-                    <label for="registerEmail">Email</label>
-                    <input type="email" id="registerEmail" name="email" required>
+                    <label for="registerEmail" data-translate="form.email">Email</label>
+                    <input type="email" id="registerEmail" name="email" required data-translate="form.email" placeholder="Email">
                 </div>
                 <div class="form-group">
-                    <label for="registerPassword">Пароль</label>
-                    <input type="password" id="registerPassword" name="password" required>
+                    <label for="registerPassword" data-translate="form.password">Password</label>
+                    <input type="password" id="registerPassword" name="password" required data-translate="form.password" placeholder="Password">
                 </div>
                 <div class="form-group">
-                    <label for="userType">Тип користувача</label>
+                    <label for="userType" data-translate="form.userType">User Type</label>
                     <select id="userType" name="userType" required>
-                        <option value="">Оберіть тип</option>
-                        <option value="buyer">Покупець</option>
-                        <option value="seller">Продавець</option>
-                        <option value="both">Покупець та продавець</option>
+                        <option value="" data-translate="form.selectType">Select type</option>
+                        <option value="buyer" data-translate="form.buyer">Buyer</option>
+                        <option value="seller" data-translate="form.seller">Seller</option>
+                        <option value="both" data-translate="form.both">Both</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-primary btn-full">Зареєструватися</button>
+                <button type="submit" class="btn btn-primary btn-full" data-translate="nav.register">Register</button>
             </form>
-            <p class="auth-switch">Вже є акаунт? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Увійти</a></p>
+            <p class="auth-switch" data-translate="auth.haveAccount">Already have an account? <a href="#" onclick="switchModal('registerModal', 'loginModal')" data-translate="nav.login">Login</a></p>
         </div>
     </div>
 
+    <script src="js/translations.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/main.js"></script>
     <script src="js/auth.js"></script>
 </body>

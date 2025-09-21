@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Маркетплейс - Dev Frech</title>
+    <title>Marketplace - Dev Frech</title>
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/glassmorphism.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -17,14 +17,14 @@
                 <h1><a href="../index.html">Dev Frech</a></h1>
             </div>
             <div class="nav-menu">
-                <a href="../index.html" class="nav-link">Головна</a>
-                <a href="marketplace.html" class="nav-link active">Маркетплейс</a>
-                <a href="#" class="nav-link">Категорії</a>
-                <a href="#" class="nav-link">Про нас</a>
+                <a href="../index.html" class="nav-link" data-translate="nav.home">Home</a>
+                <a href="marketplace.html" class="nav-link active" data-translate="nav.marketplace">Marketplace</a>
+                <a href="#" class="nav-link" data-translate="nav.categories">Categories</a>
+                <a href="#" class="nav-link" data-translate="nav.about">About</a>
             </div>
             <div class="nav-auth">
-                <button class="btn btn-secondary" onclick="openModal('loginModal')">Увійти</button>
-                <button class="btn btn-primary" onclick="openModal('registerModal')">Реєстрація</button>
+                <button class="btn btn-secondary" onclick="openModal('loginModal')" data-translate="nav.login">Login</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')" data-translate="nav.register">Register</button>
             </div>
         </div>
     </nav>
@@ -461,6 +461,7 @@
         </div>
     </div>
 
+    <script src="../js/translations.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/marketplace.js"></script>

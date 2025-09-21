@@ -1,5 +1,37 @@
 /* Component Styles - Sharp Edge Design */
 
+/* Language Selector */
+.language-selector {
+    margin-left: 1rem;
+}
+
+.language-select {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.language-select:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.language-select:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.language-select option {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
 /* Buttons */
 .btn {
     display: inline-block;

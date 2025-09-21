@@ -22,6 +22,16 @@ document.addEventListener('DOMContentLoaded', function() {
     setupEventListeners();
 });
 
+// Initialize API client
+let api;
+
+// Initialize translation system
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.translationSystem) {
+        window.translationSystem.init();
+    }
+});
+
 // App initialization
 function initializeApp() {
     console.log('Dev Frech platform initializing...');
